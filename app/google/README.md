@@ -2,7 +2,7 @@
 
 This is what receives records, lets you approve them, and puts them on the site. It costs nothing and runs in your own Google account.
 
-It takes about half an hour to set up, and you only do it once. You need a computer, your Google account and your GitHub account.
+You only set it up once. You need a computer, your Google account and your GitHub account.
 
 ## Before you start
 
