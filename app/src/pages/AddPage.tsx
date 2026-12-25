@@ -156,7 +156,7 @@ function Form({ first }: { first: Draft }) {
       <div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
         {[1, 2, 3, 4].map((n) => <span key={n} className={`h-1.5 rounded-full ${n <= step ? 'bg-action' : 'bg-idle'}`} />)}
       </div>
-      <h1 ref={heading} tabIndex={-1} className="m-0 text-3xl leading-[1.15] font-extrabold tracking-[-0.01em] text-balance lang-dv:leading-snug">{title}</h1>
+      <h1 ref={heading} tabIndex={-1} className="m-0 text-3xl leading-[1.15] font-extrabold tracking-[-0.01em] text-balance lang-dv:text-[1.75rem] lang-dv:leading-snug">{title}</h1>
       {subject && step === 1 && (
         <p className="m-0 text-base">{t('add.changeFor', { id: subject.id, place: splitPlace(pick(subject.place, lang)?.text ?? '').street })}</p>
       )}

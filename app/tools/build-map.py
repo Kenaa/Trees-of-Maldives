@@ -22,6 +22,7 @@ import pyarrow.dataset as ds
 import pyarrow.fs as fs
 from shapely import set_precision, wkb
 from shapely.geometry import MultiPolygon, box, mapping
+from shapely.ops import linemerge
 
 RELEASE = sys.argv[1] if len(sys.argv) > 1 else "2026-12-16.0"
 OUT = Path(__file__).resolve().parent.parent / "public" / "map"
@@ -69,6 +70,23 @@ def collection(items):
         geometry = json.loads(json.dumps(mapping(shape)), parse_float=lambda s: round(float(s), 6))
         features.append({"type": "Feature", "properties": properties, "geometry": geometry})
     return {"type": "FeatureCollection", "features": features}
+
+
+def join(streets):
+    """One line for each street instead of one for each block, so its name is written once and not at every corner."""
+    dhivehi = {p["en"]: p["dv"] for _, p in streets if "en" in p and "dv" in p}
+    groups = {}
+    for shape, p in streets:
+        if p.get("en") in dhivehi:
+            p["dv"] = dhivehi[p["en"]]
+        lines = [g for g in getattr(shape, "geoms", [shape]) if g.geom_type == "LineString"]
+        groups.setdefault(json.dumps(p, ensure_ascii=False, sort_keys=True), []).extend(lines)
+    joined = []
+    for key, lines in groups.items():
+        if lines:
+            merged = linemerge(lines)
+            joined += [(line, json.loads(key)) for line in getattr(merged, "geoms", [merged])]
+    return joined
 
 
 def write(name, data):
@@ -124,7 +142,7 @@ def main():
         if dv:
             properties["dv"] = dv
         streets.append((s.intersection(WINDOW), properties))
-    write("streets.json", collection(streets))
+    write("streets.json", collection(join(streets)))
 
     trees = []
     for s, p in got["land"]:

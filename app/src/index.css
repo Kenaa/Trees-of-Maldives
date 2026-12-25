@@ -212,6 +212,11 @@
   }
 }
 
+/* Faruma has one weight. Bold figures beside it would look like a mistake, so size does the work in Dhivehi. */
+:lang(dv) {
+  font-weight: 500;
+}
+
 .maplibregl-canvas:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: -3px;

@@ -158,8 +158,10 @@ export default function MapView({
 export function MapCredit({ satellite, className }: { satellite?: boolean; className?: string }) {
   const { t } = useLanguage()
   return (
-    <p dir="ltr" lang="en" className={`pointer-events-none m-0 rounded-md bg-ground px-1.5 text-[0.6875rem] leading-relaxed text-muted ${className ?? ''}`}>
-      {satellite ? t('map.creditSatellite') : t('map.credit')}
-    </p>
+    <div className={`pointer-events-none ${className ?? ''}`}>
+      <p dir="ltr" lang="en" className="m-0 rounded-md bg-ground px-1.5 text-[0.6875rem] leading-relaxed text-muted">
+        {satellite ? t('map.creditSatellite') : t('map.credit')}
+      </p>
+    </div>
   )
 }
