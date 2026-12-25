@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "updated": "2026-09-06",
+ "trees": [
+  {
+   "id": "MLE-0018",
+   "status": "lost",
+   "verified": false,
+   "species": "pterocarpus-indicus",
+   "place": {
+    "en": "Hushnuheenaa Magu, in front of Seera",
+    "dv": "ހުސްނުހީނާ މަގު"
+   },
+   "ward": "henveiru",
+   "lat": 4.17597,
+   "lng": 73.51334,
+   "notes": {
+    "en": "At first they cut down the full canopy, then they took down the tree."
+   },
+   "photos": [
+    {
+     "src": "photos/MLE-0018-1.jpg",
+     "thumb": "photos/MLE-0018-1-s.jpg",
+     "alt": {
+      "en": "A thick tree trunk cut off at about head height, beside a yellow wall and blue water pipes, with sawdust on the ground.",
+      "dv": "ކަނޑާލާފައިވާ ގަހެއްގެ ބުޑު."
+     },
+     "credit": "Ahmed Aiham",
+     "date": "2026-09-06"
+    }
+   ],
+   "history": [
+    {
+     "status": "cutback",
+     "date": "",
+     "reason": ""
+    },
+    {
+     "status": "lost",
+     "date": "2026-07-08",
+     "reason": "unknown"
+    }
+   ],
+   "recorded": "2026-09-06",
+   "credit": "Ahmed Aiham"
+  }
+ ]
+}
