@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant lang-dv (&:lang(dv));
+
+/* Faruma is the only face used for Dhivehi. It has one weight, so headings stand out by size. */
+@font-face {
+  font-family: Faruma;
+  src: url('./fonts/faruma.woff2') format('woff2');
+  font-display: swap;
+  size-adjust: 118%;
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+200C-200F;
+}
+@font-face {
+  font-family: Madefor;
+  src: url('./fonts/madefor.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Madefor;
+  src: url('./fonts/madefor-ext.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB;
+}
+/* The same face with its baseline raised. Faruma hangs lower than Latin type, so this centres Dhivehi lines in their boxes. */
+@font-face {
+  font-family: 'Madefor for Dhivehi';
+  src: url('./fonts/madefor.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-display: swap;
+  ascent-override: 91%;
+  descent-override: 35%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --page: #e6eee8;
+  --ground: #f7f9f6;
+  --card: #ffffff;
+  --soft: #eef3ef;
+  --selected: #dcebdd;
+  --ink: #0b1613;
+  --muted: #2b4038;
+  --action: #0a4d3c;
+  --on-action: #ffffff;
+  --bar: #0a4d3c;
+  --on-bar: #ffffff;
+  --leaf: #136b4c;
+  --warn: #b4500a;
+  --warn-text: #a04508;
+  --field: #50675c;
+  --rule: #c9d5cd;
+  --idle: #bacbc0;
+}
+/* In the dark every word is white and every button is white. Only trees are green. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b1311;
+  --ground: #0b1311;
+  --card: #1d2a26;
+  --soft: #2a3a34;
+  --selected: #2a3a34;
+  --ink: #ffffff;
+  --muted: #ffffff;
+  --action: #ffffff;
+  --on-action: #0b1311;
+  --bar: #1d2a26;
+  --on-bar: #ffffff;
+  --leaf: #4fd396;
+  --warn: #ff9a4d;
+  --warn-text: #ffffff;
+  --field: #ffffff;
+  --rule: #4a5c55;
+  --idle: #4a5c55;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-ground: var(--ground);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-selected: var(--selected);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-bar: var(--bar);
+  --color-on-bar: var(--on-bar);
+  --color-leaf: var(--leaf);
+  --color-warn: var(--warn);
+  --color-warn-text: var(--warn-text);
+  --color-field: var(--field);
+  --color-rule: var(--rule);
+  --color-idle: var(--idle);
+  --color-transparent: transparent;
+}
+
+@layer base {
+  html {
+    font-family: Madefor, Faruma, system-ui, sans-serif;
+    font-weight: 500;
+    font-synthesis-weight: none;
+    line-height: 1.35;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--page);
+    color: var(--ink);
+  }
+  :lang(dv) {
+    font-family: 'Madefor for Dhivehi', Faruma, system-ui, sans-serif;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+  :lang(en) {
+    font-family: Madefor, Faruma, system-ui, sans-serif;
+  }
+  body {
+    margin: 0;
+    overscroll-behavior-y: none;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-main,
+  .btn-plain {
+    @apply flex min-h-14 w-full items-center justify-center gap-2 rounded-full px-5 text-center text-lg font-bold;
+  }
+  .btn-main {
+    @apply bg-action text-on-action;
+  }
+  .btn-plain {
+    @apply bg-card text-ink;
+  }
+  .round {
+    @apply flex size-12 shrink-0 items-center justify-center rounded-full bg-card text-ink;
+  }
+  .title {
+    @apply m-0 text-[2rem] leading-[3rem] font-extrabold tracking-[-0.01em];
+  }
+  .chip {
+    @apply flex h-11 shrink-0 items-center gap-2 rounded-full bg-card px-3.5 text-base font-bold whitespace-nowrap text-ink aria-pressed:bg-action aria-pressed:text-on-action;
+  }
+  .field {
+    @apply min-h-13 w-full rounded-2xl border-[1.5px] border-field bg-card px-4 text-[1.0625rem] text-ink;
+  }
+  .field:focus-within,
+  .field[data-focused] {
+    outline: 3px solid var(--ink);
+    outline-offset: 1px;
+  }
+  /* Drawn here so an empty box is as easy to see as a full one, in the dark too. */
+  .tick,
+  .dot {
+    appearance: none;
+    margin: 0;
+    flex-shrink: 0;
+    border: 2px solid var(--field);
+    background: var(--card);
+    cursor: pointer;
+  }
+  .tick:checked {
+    border-color: var(--action);
+    background: var(--action);
+  }
+  .tick:checked::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--on-action);
+    clip-path: polygon(14% 50%, 27% 37%, 43% 53%, 74% 21%, 87% 34%, 43% 79%);
+  }
+  .dot {
+    border-radius: 50%;
+  }
+  .dot:checked {
+    border: 7px solid var(--action);
+    background: var(--on-action);
+  }
+  .panel {
+    @apply rounded-[1.25rem] bg-card p-4;
+  }
+  .scroll-row {
+    @apply flex gap-2 overflow-x-auto px-4;
+    scrollbar-width: none;
+  }
+}
+
+/* Faruma has one weight. Bold figures beside it would look like a mistake, so size does the work in Dhivehi. */
+:lang(dv) {
+  font-weight: 500;
+}
+
+.maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .tick,
+  .dot {
+    appearance: auto;
+  }
+  .chip,
+  .btn,
+  .round,
+  .panel {
+    border: 1px solid;
+  }
+}
