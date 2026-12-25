@@ -57,12 +57,12 @@ export default function AboutPage() {
         <Part title={t('about.statusTitle')}>
           <dl className="panel m-0 flex flex-col gap-4">
             {WORDS.map((status) => (
-              <div key={status} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-x-3.5">
-                <TreeMark status={status} />
-                <div>
-                  <dt className="text-[1.0625rem] font-bold">{t(`status.${status}`)}</dt>
-                  <dd className="m-0 text-muted">{t(`about.${status}`)}</dd>
-                </div>
+              <div key={status} className="relative ps-11">
+                <dt className="text-[1.0625rem] font-bold">
+                  <span className="absolute inset-y-0 start-0 flex items-center"><TreeMark status={status} /></span>
+                  {t(`status.${status}`)}
+                </dt>
+                <dd className="m-0 text-muted">{t(`about.${status}`)}</dd>
               </div>
             ))}
           </dl>

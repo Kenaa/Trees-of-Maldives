@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Button, ComboBox, Input, Label } from 'react-aria-components'
+import { Button, ComboBox, Group, Input, Label } from 'react-aria-components'
 import { useLanguage } from '../i18n'
 import { SPECIES } from '../lib/register'
 import { Icon } from './Icon'
@@ -37,13 +37,13 @@ export function SpeciesField({ species, text, onChange }: Props) {
         }}
       >
         <Label className="sr-only">{t('add.species')}</Label>
-        <div className="field flex h-13 items-center gap-2.5 pe-1">
+        <Group className="field flex h-13 items-center gap-2.5 pe-1">
           <Icon name="search" size={20} />
           <Input placeholder={t('tree.unidentified')} className="h-full min-w-0 flex-1 border-0 bg-transparent text-ink outline-none" />
           <Button aria-label={t('add.speciesShow')} className="flex size-11 items-center justify-center">
             <Icon name="down" size={20} />
           </Button>
-        </div>
+        </Group>
         <PickerList>
           {options.map((s) => (
             <PickerItem key={s.id} option={{ id: s.id, name: nameOf(s) }} note={s.sci} />
